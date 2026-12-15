@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>桌面耳机机器人 · 第一批采购清单</title>
+<style>
+:root {
+  --fs-h1: 20pt;
+  --fs-h2: 15pt;
+  --fs-body: 12pt;
+  --fs-small: 10.5pt;
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --ff-body: "SimSun", "宋体", serif;
+  --lh-body: 1.6;
+  --lh-heading: 1.4;
+  --fw-bold: bold;
+  --fw-normal: normal;
+  --color-primary: #1B4F72;
+  --color-text: #212121;
+  --color-muted: #616161;
+  --color-border: #E0E0E0;
+  --color-bg: #F5F7FA;
+  --color-callout-bg: #EEF4FB;
+  --spacing-paragraph: 0.6em;
+  --spacing-section: 1.6em;
+  --spacing-block: 0.4em;
+  --page-content-width: 15.6cm;
+}
+@page { @bottom-center { content: counter(page); } }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  margin: 0 0 var(--spacing-section);
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  text-align: left;
+  margin: var(--spacing-section) 0 var(--spacing-block);
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  margin: 0 0 var(--spacing-paragraph);
+  text-align: left;
+}
+p.lead {
+  text-indent: 0;
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-block);
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0 0 var(--spacing-paragraph);
+  padding-left: 1.6em;
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin-bottom: var(--spacing-block);
+  text-align: left;
+}
+li b { color: var(--color-text); }
+li .kw { color: var(--color-primary); }
+li .note { color: var(--color-muted); }
+p.callout {
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-callout-bg);
+  padding: 8px;
+  text-indent: 0;
+  margin: 0 0 var(--spacing-paragraph);
+}
+p.total { text-indent: 0; font-weight: var(--fw-bold); }
+</style>
+</head>
+<body>
+
+<h1>桌面耳机机器人 · 第一批采购清单</h1>
+
+<p class="lead">本批只买做底盘所需的 9 项，合计约 ¥138。这批到手就能装出能跑的底盘，验证「能直行」这一步——跑通了再买第二、三批。</p>
+
+<p class="callout">&nbsp;&nbsp;两个最容易买错的地方：N20 电机必须带编码器（商品图应为 6 根线，普通电机只有 2 根），ESP32 必须买 38 脚版本（要用 GPIO 34 / 35 / 36）。买错要退换重买。</p>
+
+<h2>一、采购清单</h2>
+
+<ul>
+  <li><b>1. N20 编码器减速电机</b>　×2　约 ¥60<br>
+  <span class="kw">搜索</span>：N20 编码器减速电机 1:30<br>
+  <span class="note">要求</span>：必须带编码器（6 根线：2 电源 + 2 信号 + 2 PWM）。12V 版本，减速比 1:30 或 1:50 都行</li>
+
+  <li><b>2. N20 橡胶包边轮</b>　×2　约 ¥16<br>
+  <span class="kw">搜索</span>：N20 橡胶轮胎 机器人<br>
+  <span class="note">要求</span>：Ø36mm 轮径，包胶的。别买金属齿轮轮，噪音大</li>
+
+  <li><b>3. 金属万向球轮</b>　×1　约 ¥8<br>
+  <span class="kw">搜索</span>：万向球轮 16mm 金属<br>
+  <span class="note">要求</span>：φ16mm，带安装孔。三点支撑比四点更省电、不打滑</li>
+
+  <li><b>4. TB6612FNG 驱动板</b>　×1　约 ¥12<br>
+  <span class="kw">搜索</span>：TB6612FNG 电机驱动<br>
+  <span class="note">要求</span>：别买 L2988，压降 2V 以上发热大。TB6612 带 STBY 引脚可急停</li>
+
+  <li><b>5. ESP32 DevKit V1</b>　×1　约 ¥25<br>
+  <span class="kw">搜索</span>：ESP32 DevKit V1 38脚<br>
+  <span class="note">要求</span>：必须 38 脚版本，30 脚的不方便引出 GPIO 34/35/36</li>
+
+  <li><b>6. M3×40 尼龙柱</b>　×4　约 ¥6<br>
+  <span class="kw">搜索</span>：M3 尼龙柱 40mm<br>
+  <span class="note">要求</span>：必须尼龙不要金属，金属柱会干扰 2.4GHz 的 BLE</li>
+
+  <li><b>7. M3/M2/M2.5 螺丝螺母套装</b>　×1 套　约 ¥8<br>
+  <span class="kw">搜索</span>：M3 M2 螺丝螺母套装<br>
+  <span class="note">要求</span>：至少要有 M3×8、M3×12、M2×6、M2.5×6</li>
+
+  <li><b>8. 3144 霍尔开关模块</b>　×1　约 ¥1<br>
+  <span class="kw">搜索</span>：3144 霍尔开关模块<br>
+  <span class="note">要求</span>：三脚（VCC / GND / OUT），装在停靠座上做停车到位检测</li>
+
+  <li><b>9. 钕磁铁 φ10×2mm N35</b>　×1　约 ¥2<br>
+  <span class="kw">搜索</span>：钕磁铁 10x2 强力磁铁<br>
+  <span class="note">要求</span>：贴在机器人底板凹坑里，磁面朝下。与霍尔配合把停靠精度锁到 ±2mm</li>
+</ul>
+
+<h2>二、下单前的 5 个检查点</h2>
+
+<ol>
+  <li>N20 电机一定要「带编码器」的版本——看商品图是不是 6 根线。买到 2 线的普通电机，定位功能直接废掉。</li>
+  <li>ESP32 买 38 脚版。30 脚版引出 GPIO 34 / 35 / 36 很麻烦，而这三个脚分别要接两个编码器和电池采样。</li>
+  <li>TB6612 别买成 L2988。压降 2V 以上，发热大到会影响 IMU。</li>
+  <li>尼龙柱必须尼龙。金属柱会干扰 2.4GHz 的 BLE，表现为通信时断时续。</li>
+  <li>霍尔模块要买「开关型」3144，别买成线性霍尔。开关型有磁场就跳变，线性霍尔输出的是连续电压，接法完全不同。</li>
+</ol>
+
+<h2>三、收到货后先做的三件事</h2>
+
+<ol>
+  <li>打印 5 件：chassis_plate、chassis_deck、chassis_skirt_TPU（必须用 TPU 料）、caster_bracket、dock_base（停靠座）。</li>
+  <li>先不装电池，USB 供电，把电机线插上，按标定清单第 ① 项测电机方向——按命令后轮子该往前转，命令左转时左轮该后退、右轮该前进。</li>
+  <li>方向确认无误，再焊其他模块。方向错了现在改只需换线序，焊死了再改要拆整个底盘。</li>
+</ol>
+
+<p class="total">本批合计：约 ¥138　（留 ¥50 余量，用于电机退换、线材长度不足、临时加件）</p>
+
+<p class="lead" style="margin-top:1.2em;">完整三批清单见项目内 shopping_list.md；上电标定顺序见 firmware/README.md，顺序不能跳。</p>
+
+</body>
+</html>
